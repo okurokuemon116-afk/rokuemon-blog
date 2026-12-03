@@ -1,0 +1,8 @@
+{
+  "name": "六右衛門/先祖の想いを繋いで系図研究",
+  "description": "先祖調査・戸籍遡及・家系図づくりの知恵と実践記録を共有する系図研究ブログ。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    color: #1C1917;
+    background-color: #FBF9F5;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #FBF9F5;
+    background-image:
+      linear-gradient(to bottom, rgba(251, 249, 245, 0.92), rgba(251, 249, 245, 0.96)),
+      url('/src/assets/images/historical_washi_backdrop_1795605253042.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-editorial {
+  font-family: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Unified Rich-Text & Media Editor Styles */
+.unified-editor {
+  min-height: 360px;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #292524;
+  word-break: break-word;
+}
+
+.unified-editor p {
+  margin-bottom: 0.25rem;
+}
+
+.unified-editor h2 {
+  font-family: 'Shippori Mincho', 'Yu Mincho', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1C1917;
+  padding-top: 1.25rem;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #E2DDD5;
+  line-height: 1.4;
+}
+
+.unified-editor h3 {
+  font-family: 'Shippori Mincho', 'Yu Mincho', serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: #1C1917;
+  padding-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+
+.unified-editor blockquote {
+  padding: 1rem 0.5rem;
+  margin: 1.5rem 0;
+  border-top: 1px solid #D6CEBE;
+  border-bottom: 1px solid #D6CEBE;
+  font-family: 'Shippori Mincho', 'Yu Mincho', serif;
+  font-size: 1.125rem;
+  font-style: italic;
+  color: #1C1917;
+}
+
+.unified-editor ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.unified-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.unified-editor li {
+  margin-bottom: 0.4rem;
+}
+
+.unified-editor strong {
+  font-weight: 600;
+  color: #1C1917;
+}
+
+.unified-editor code {
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875em;
+  font-family: 'JetBrains Mono', monospace;
+  background-color: #F2EFE9;
+  border: 1px solid #E2DDD5;
+  border-radius: 0.25rem;
+}
+
+/* Editorial Motion & Surface Transitions */
+@keyframes editorialUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorialIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hairlineReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-editorial-up {
+  animation: editorialUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-editorial-in {
+  animation: editorialIn 0.22s ease-out both;
+}
+
+.animate-hairline {
+  transform-origin: left;
+  animation: hairlineReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.editorial-card-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editorial-card-lift:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-editorial-up,
+  .animate-editorial-in,
+  .animate-hairline {
+    animation: none;
+  }
+
+  .editorial-card-lift,
+  .editorial-card-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
